@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>{{ title|default:"Productivity Shop" }}</title>
+
+        {% block csses %}{% endblock csses %}
+
+    </head>
+    <body>
+        {% block nav %}{% endblock nav %}
+
+        {% block header %}{% endblock header %}
+
+        {% if messages %}
+            <div class="container mt-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock content %}
+        <footer class="py-5 bg-dark">
+            <div class="container"><p class="m-0 text-center text-white">powered by mohon 2026</p></div>
+        </footer>
+        {% block scripts %}
+        
+        {% endblock scripts %}
+    </body>
+</html>
+<!--
+<script src="{% static "bootstrap/jquery-3.2.1.slim.min.js" %}"></script>
+<script src="{% static "bootstrap/popper.min.js" %}"></script>
+-->

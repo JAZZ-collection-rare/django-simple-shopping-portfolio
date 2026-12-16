@@ -1,0 +1,3 @@
+<span class="badge {% if order.status == 'paid' %}bg-success{% elif order.status == 'cancelled' %}bg-secondary{% else %}bg-warning text-dark{% endif %}">
+    {{ order.get_status_display }}
+</span>

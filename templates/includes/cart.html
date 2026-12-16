@@ -1,0 +1,67 @@
+{% load static %}
+
+<section class="py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <h1 class="fw-bolder mb-4">Your cart</h1>
+
+        {% if lines %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-center">Qty</th>
+                            <th class="text-end">Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in lines %}
+                            <tr>
+                                <td>
+                                    <img src="{% static "shop/images/"|add:line.product.image %}" alt="{{ line.product.short_description }}" width="64" class="me-3" />
+                                    <a href="{% url 'product-details' line.product.slug %}">{{ line.product.name }}</a>
+                                </td>
+                                <td class="text-end">${{ line.product.price }}</td>
+                                <td class="text-center">
+                                    <form action="{% url 'cart-update' line.product.slug %}" method="post" class="d-inline-flex gap-1 justify-content-center">
+                                        {% csrf_token %}
+                                        <input type="number" name="quantity" value="{{ line.quantity }}" min="0" max="{{ max_quantity }}" class="form-control form-control-sm" style="width: 4.5rem" aria-label="Quantity">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+                                    </form>
+                                </td>
+                                <td class="text-end">${{ line.subtotal }}</td>
+                                <td class="text-end">
+                                    <form action="{% url 'cart-remove' line.product.slug %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Total</th>
+                            <th class="text-end">${{ total }}</th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a class="btn btn-outline-dark" href="{% url 'home-page' %}">Continue shopping</a>
+                <a class="btn btn-dark" href="{% url 'checkout' %}">Checkout</a>
+                <form action="{% url 'cart-clear' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger">Clear cart</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="text-muted">Your cart is empty.</p>
+            <a class="btn btn-outline-dark" href="{% url 'home-page' %}">Browse products</a>
+        {% endif %}
+    </div>
+</section>

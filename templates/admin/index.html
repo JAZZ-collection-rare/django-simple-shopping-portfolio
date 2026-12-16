@@ -1,0 +1,21 @@
+{% extends "admin/index.html" %}
+{% load shop_stats %}
+
+{% block content %}
+{% dashboard_stats as stats %}
+<div class="dash-cards">
+    <a class="dash-card" href="{% url 'admin:shop_product_changelist' %}?is_active__exact=1">
+        <span class="dash-num">{{ stats.products }}</span><span class="dash-label">Active products</span>
+    </a>
+    <a class="dash-card" href="{% url 'admin:shop_order_changelist' %}?status__exact=pending">
+        <span class="dash-num">{{ stats.pending_orders }}</span><span class="dash-label">Pending orders</span>
+    </a>
+    <a class="dash-card" href="{% url 'admin:shop_order_changelist' %}?status__exact=paid">
+        <span class="dash-num">${{ stats.revenue }}</span><span class="dash-label">Paid revenue</span>
+    </a>
+    <a class="dash-card" href="{% url 'admin:shop_ticket_changelist' %}?is_resolved__exact=0">
+        <span class="dash-num">{{ stats.open_tickets }}</span><span class="dash-label">Open support tickets</span>
+    </a>
+</div>
+{{ block.super }}
+{% endblock %}

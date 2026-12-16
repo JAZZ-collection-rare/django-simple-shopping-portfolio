@@ -1,0 +1,42 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container px-4 px-lg-5">
+        <a class="navbar-brand" href="{% url 'home-page' %}">Productivity Shop</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home-page' %}active{% endif %}" href="{% url 'home-page' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'support-page' %}active{% endif %}" href="{% url 'support-page' %}">Support</a></li>
+                {% if categories %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{% url 'home-page' %}">All products</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            {% for c in categories %}
+                                <li><a class="dropdown-item" href="{% url 'category-page' c.slug %}">{{ c.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endif %}
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <a class="btn btn-link text-dark" href="{% url 'order-list' %}">My orders</a>
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-secondary" type="submit">Log out ({{ user.username }})</button>
+                    </form>
+                {% else %}
+                    <a class="btn btn-link text-dark" href="{% url 'login' %}">Log in</a>
+                    <a class="btn btn-outline-secondary" href="{% url 'signup' %}">Sign up</a>
+                {% endif %}
+                <a class="btn btn-outline-dark" href="{% url 'cart-page' %}">
+                    Cart
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">{{ cart_count|default:0 }}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

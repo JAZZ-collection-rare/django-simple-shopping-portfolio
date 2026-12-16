@@ -1,0 +1,67 @@
+{% load static %}
+
+<section class="py-5">
+    <div class="container px-4 px-lg-5 mt-5">
+        <div class="row align-items-center mb-5 g-3">
+            <div class="col-lg-8">
+                <a class="btn btn-sm {% if not category %}btn-dark{% else %}btn-outline-dark{% endif %} me-1 mb-1" href="{% url 'home-page' %}">All</a>
+                {% for c in categories %}
+                    <a class="btn btn-sm {% if category and category.pk == c.pk %}btn-dark{% else %}btn-outline-dark{% endif %} me-1 mb-1" href="{% url 'category-page' c.slug %}">{{ c.name }}</a>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4">
+                <form class="d-flex" method="get" action="">
+                    <input class="form-control me-2" type="search" name="q" value="{{ q }}" placeholder="Search products" aria-label="Search" />
+                    <button class="btn btn-outline-dark" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+        {% if category.description %}<p class="text-muted">{{ category.description }}</p>{% endif %}
+
+        {% if products %}
+            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                {% for product in products %}
+                    <div class="col mb-5">
+                        <div class="card h-100">
+                            <img class="card-img-top" src="{% static "shop/images/"|add:product.image %}" alt="{{ product.short_description }}" />
+                            <div class="card-body p-4">
+                                <div class="text-center">
+
+                                    <h5 class="fw-bolder">{{ product.name }}</h5>
+
+                                    {% if product.old_price %}<span class="text-muted text-decoration-line-through">${{ product.old_price }}</span>{% endif %}
+                                    ${{ product.price }}
+                                </div>
+                            </div>
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="d-grid gap-2">
+                                    <a class="btn btn-outline-dark" href="{% url "product-details" product.slug %}">View options</a>
+                                    <form action="{% url 'cart-add' product.slug %}" method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                        <button class="btn btn-dark w-100" type="submit">Add to cart</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if page_obj.has_other_pages %}
+                <nav aria-label="Pages">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item"><a class="page-link" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a></li>
+                        {% endif %}
+                        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+                        {% if page_obj.has_next %}
+                            <li class="page-item"><a class="page-link" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <p class="text-center text-muted">{% if q %}No products match "{{ q }}".{% else %}No products available right now.{% endif %}</p>
+        {% endif %}
+    </div>
+</section>
