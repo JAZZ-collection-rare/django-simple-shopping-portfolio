@@ -1,0 +1,23 @@
+{% extends "base_shop.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card">
+                <h5 class="card-header">Log in</h5>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                        {% include "includes/form-fields.html" %}
+                        <button type="submit" class="btn btn-dark w-100">Log in</button>
+                    </form>
+                    <p class="mt-3 mb-0 text-center">No account yet? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,31 @@
+{% extends "base_shop.html" %}
+
+{% block content %}
+<div class="container px-4 px-lg-5 my-5">
+    <h1 class="fw-bolder mb-4">My orders</h1>
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Order</th><th>Date</th><th>Payment</th><th>Status</th><th class="text-end">Total</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.pk }}</td>
+                            <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ order.get_payment_method_display }}</td>
+                            <td>{% include "includes/order-status.html" %}</td>
+                            <td class="text-end">${{ order.total }}</td>
+                            <td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{% url 'order-detail' order.pk %}">View</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">You have no orders yet.</p>
+        <a class="btn btn-outline-dark" href="{% url 'home-page' %}">Start shopping</a>
+    {% endif %}
+</div>
+{% endblock content %}

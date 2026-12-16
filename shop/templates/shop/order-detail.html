@@ -1,0 +1,48 @@
+{% extends "base_shop.html" %}
+
+{% block content %}
+<div class="container px-4 px-lg-5 my-5">
+    <h1 class="fw-bolder mb-1">Order #{{ order.pk }} {% include "includes/order-status.html" %}</h1>
+    <p class="text-muted">Placed on {{ order.created_at|date:"Y-m-d H:i" }} &middot; {{ order.get_payment_method_display }}{% if order.paid_at %} &middot; paid {{ order.paid_at|date:"Y-m-d H:i" }}{% endif %}</p>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <table class="table align-middle">
+                <thead><tr><th>Product</th><th class="text-end">Price</th><th class="text-center">Qty</th><th class="text-end">Subtotal</th></tr></thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td class="text-end">${{ item.price }}</td>
+                            <td class="text-center">{{ item.quantity }}</td>
+                            <td class="text-end">${{ item.subtotal }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot><tr><th colspan="3" class="text-end">Total</th><th class="text-end">${{ order.total }}</th></tr></tfoot>
+            </table>
+        </div>
+        <div class="col-lg-4">
+            <div class="card mb-3">
+                <h5 class="card-header">Shipping</h5>
+                <div class="card-body">
+                    <strong>{{ order.full_name }}</strong><br>
+                    {{ order.address|linebreaksbr }}<br>
+                    {{ order.city }} {{ order.postal_code }}<br>
+                    {{ order.phone }}
+                </div>
+            </div>
+            {% if order.is_payable %}
+                <a class="btn btn-dark w-100 mb-2" href="{% url 'order-pay' order.pk %}">Pay now</a>
+            {% endif %}
+            {% if order.status == 'pending' %}
+                <form action="{% url 'order-cancel' order.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger w-100">Cancel order</button>
+                </form>
+            {% endif %}
+            <a class="btn btn-link mt-2" href="{% url 'order-list' %}">&larr; All orders</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

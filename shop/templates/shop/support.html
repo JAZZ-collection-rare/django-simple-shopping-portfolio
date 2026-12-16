@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block csses %}
+    <link href="{% static "base.css" %}" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static "bootstrap/bootstrap.min.css" %}">
+    <link href="{% static "shop/support.css" %}" rel="stylesheet" />
+{% endblock csses %}
+
+{% block nav %}
+    {% include "includes/nav.html" %}
+{% endblock nav %}
+
+{% block header %}
+{% endblock header %}
+
+
+{% block content %}
+    {% include "includes/support.html" %}
+{% endblock content %}
+
+{% block scripts %}
+
+    <script src="{% static "bootstrap/js/bootstrap.bundle.min.js" %}"></script><!-- Core theme JS-->
+    <script src="{% static "scripts.js" %}"></script>
+
+{% endblock scripts %}
