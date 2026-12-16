@@ -1,0 +1,79 @@
+/* Gray theme for the Django admin. Same values for every colour scheme. */
+:root,
+html[data-theme="auto"],
+html[data-theme="light"],
+html[data-theme="dark"] {
+    --primary: #6b7280;
+    --secondary: #374151;
+    --accent: #e5e7eb;
+    --primary-fg: #ffffff;
+
+    --body-fg: #1f2937;
+    --body-bg: #f3f4f6;
+    --body-quiet-color: #6b7280;
+    --body-medium-color: #4b5563;
+    --body-loud-color: #111827;
+
+    --header-color: #e5e7eb;
+    --header-branding-color: #ffffff;
+    --header-bg: #374151;
+    --header-link-color: #ffffff;
+
+    --breadcrumbs-fg: #d1d5db;
+    --breadcrumbs-link-fg: #ffffff;
+    --breadcrumbs-bg: #4b5563;
+
+    --link-fg: #374151;
+    --link-hover-color: #111827;
+    --link-selected-fg: #111827;
+
+    --hairline-color: #e5e7eb;
+    --border-color: #d1d5db;
+
+    --darkened-bg: #e5e7eb;
+    --selected-bg: #e5e7eb;
+    --selected-row: #fef9c3;
+
+    --button-fg: #ffffff;
+    --button-bg: #6b7280;
+    --button-hover-bg: #4b5563;
+    --default-button-bg: #374151;
+    --default-button-hover-bg: #111827;
+    --close-button-bg: #9ca3af;
+    --close-button-hover-bg: #6b7280;
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: #6b7280;
+    --object-tools-hover-bg: #374151;
+    color-scheme: light;
+}
+
+.theme-toggle { display: none; }          /* the theme is fixed */
+
+body { background: var(--body-bg); }
+#header { box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.module { border-radius: 8px; overflow: hidden; background: #fff; }
+.module caption, .module h2 { letter-spacing: .03em; }
+#changelist table tbody tr:hover td, #changelist table tbody tr:hover th { background: #f9fafb; }
+#changelist-filter { border-radius: 8px; background: #fff; }
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 6px; }
+input[type=text], input[type=number], input[type=email], input[type=password], textarea, select {
+    border-radius: 6px;
+}
+fieldset.module { background: #fff; }
+.messagelist li { border-radius: 6px; }
+
+/* Dashboard cards on the admin home page */
+.dash-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.dash-card {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 16px 18px; background: #fff; border: 1px solid var(--border-color);
+    border-radius: 10px; text-decoration: none;
+}
+.dash-card:hover { border-color: var(--primary); background: #f9fafb; }
+.dash-num { font-size: 28px; font-weight: 700; color: var(--body-loud-color); }
+.dash-label { font-size: 13px; color: var(--body-quiet-color); }
